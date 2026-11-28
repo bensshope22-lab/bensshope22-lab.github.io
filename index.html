@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Welcome to St. Joseph Kapyemit Parish, Kapyemit, Eldoret, Kenya. Find Mass times, parish announcements, ministries and contact information.">
+  <title>St. Joseph Kapyemit Parish | Kapyemit, Eldoret</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #243b86;
+      --gold: #f4c542;
+      --cream: #fbfaf5;
+      --ink: #202637;
+      --muted: #687084;
+      --white: #fff;
+      --green: #16834a;
+      --line: #e7e9ef;
+      --shadow: 0 12px 32px rgba(23,37,84,.09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .topbar { background: #101b42; color: #e9edff; padding: 8px 16px; text-align: center; font-size: 13px; }
+    .site-header { color: white; background: linear-gradient(130deg, #101b42, #30499d); padding: 30px 16px 34px; text-align: center; }
+    .crest { font-size: 38px; line-height: 1.2; }
+    .site-header h1 { margin: 8px 0 5px; font-size: clamp(24px, 5vw, 38px); letter-spacing: .3px; line-height: 1.2; }
+    .site-header p { margin: 5px 0; color: #e6eaff; }
+    .official { display: inline-block; margin-top: 10px; background: var(--gold); color: #241d08; padding: 6px 13px; border-radius: 30px; font-weight: 800; font-size: 11px; letter-spacing: .7px; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.97); box-shadow: 0 3px 14px rgba(0,0,0,.08); }
+    nav { max-width: 1120px; margin: auto; padding: 0 12px; display: flex; justify-content: center; align-items: center; gap: 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { display: inline-block; padding: 14px 11px; text-decoration: none; color: var(--navy); font-size: 13px; font-weight: 700; }
+    nav a:hover, nav a:focus { color: #9a6b00; }
+    .hero { min-height: 390px; display: grid; place-items: center; text-align: center; padding: 55px 18px; color: white; background: linear-gradient(90deg, rgba(10,18,47,.78), rgba(10,18,47,.45)), url('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1600') center/cover; }
+    .hero-content { max-width: 760px; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .hero h2 { margin: 10px 0; font-size: clamp(32px, 7vw, 54px); line-height: 1.12; }
+    .hero p { max-width: 600px; margin: 12px auto 22px; color: #f1f3ff; font-size: 17px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 11px; padding: 13px 18px; background: var(--gold); color: #201b0b; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .btn:hover { filter: brightness(.96); transform: translateY(-1px); }
+    .btn-outline { background: white; color: var(--navy); }
+    .btn-blue { background: var(--navy); color: white; }
+    .btn-green { background: #20b95e; color: white; }
+    main { max-width: 1120px; margin: auto; padding: 18px 14px 45px; }
+    .welcome-strip { margin: 18px 0 22px; padding: 17px 20px; background: #fff7dc; border: 1px solid #f1d77b; border-radius: 14px; text-align: center; }
+    .welcome-strip strong { color: var(--navy); }
+    section.panel { background: white; margin: 18px 0; padding: clamp(18px, 4vw, 28px); border: 1px solid rgba(23,37,84,.05); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .section-kicker { color: #9a6b00; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; }
+    h2.section-title { color: var(--navy); margin: 3px 0 8px; font-size: clamp(23px, 4vw, 30px); line-height: 1.25; }
+    .section-intro { color: var(--muted); margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .card { background: #f7f8fc; border: 1px solid var(--line); padding: 17px; border-radius: 14px; }
+    .card h3 { color: var(--navy); margin: 4px 0 7px; font-size: 17px; }
+    .card p { margin: 4px 0 10px; color: #596174; font-size: 14px; }
+    .card .emoji { font-size: 25px; }
+    .card button { width: 100%; padding: 10px 12px; border: 0; border-radius: 9px; background: var(--navy); color: white; font-weight: 700; cursor: pointer; }
+    .notice { border: 2px solid var(--gold) !important; }
+    .announcement { padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .announcement:last-of-type { border-bottom: 0; }
+    .announcement strong { color: var(--navy); }
+    .mass-item { background: #eef1ff; border-left: 4px solid var(--blue); border-radius: 10px; padding: 13px 15px; margin: 9px 0; }
+    .mass-item strong { color: var(--navy); }
+    .small-note { color: var(--muted); font-size: 12px; }
+    .quote { border-left: 4px solid var(--gold); padding: 8px 15px; margin: 12px 0; background: #fffdf5; border-radius: 0 10px 10px 0; }
+    .quote p { margin: 0 0 5px; font-style: italic; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin: 7px 0; }
+    label { display: block; color: var(--navy); font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; border: 1px solid #d9dce5; background: white; color: var(--ink); border-radius: 10px; padding: 12px 13px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(36,59,134,.12); }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 8px; }
+    .giving-box { background: #fff9e8; border: 1px solid #f1dfaa; border-radius: 14px; padding: 16px; }
+    .contact-list p { margin: 8px 0; }
+    .designer { margin: 22px 0; text-align: center; background: #fff7dc; border: 1px solid #efd47b; padding: 18px; border-radius: 14px; }
+    .designer a { color: var(--navy); font-weight: 800; }
+    footer { background: #10172f; color: #e8ebf7; padding: 27px 16px; text-align: center; font-size: 13px; }
+    footer p { margin: 5px 0; }
+    .chat-launch { position: fixed; right: 16px; bottom: 16px; z-index: 40; border: 0; border-radius: 40px; padding: 14px 18px; background: var(--navy); color: white; font-weight: 800; box-shadow: 0 5px 20px #0004; cursor: pointer; }
+    .chatbox { display: none; position: fixed; z-index: 41; right: 14px; bottom: 78px; width: min(390px, calc(100vw - 28px)); background: white; border-radius: 17px; box-shadow: 0 8px 35px #0004; overflow: hidden; border: 1px solid var(--line); }
+    .chatbox.open { display: block; }
+    .chat-head { background: var(--navy); color: white; padding: 14px 15px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-head small { display: block; color: #dbe2ff; font-weight: 400; }
+    .chat-close { background: transparent; color: white; border: 0; font-size: 22px; cursor: pointer; padding: 2px 7px; }
+    .chat-msgs { height: 270px; overflow-y: auto; padding: 12px; background: #f8f9fc; }
+    .msg { max-width: 88%; padding: 10px 12px; border-radius: 13px; margin: 7px 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .msg.user { margin-left: auto; background: var(--navy); color: white; border-bottom-right-radius: 4px; }
+    .msg.bot { background: #e9ecf5; color: #222b43; border-bottom-left-radius: 4px; }
+    .chat-input { display: flex; gap: 7px; padding: 9px; }
+    .chat-input input { border-radius: 25px; min-width: 0; }
+    .chat-input button { border: 0; border-radius: 25px; background: var(--navy); color: white; padding: 0 17px; font-weight: 700; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 650px) {
+      .site-header { padding: 24px 12px 27px; }
+      nav { justify-content: flex-start; }
+      nav a { padding: 13px 10px; }
+      .hero { min-height: 360px; }
+      .grid, .grid.three, .form-grid { grid-template-columns: 1fr; }
+      section.panel { margin: 13px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">Roman Catholic Church · Kapyemit, Eldoret, Kenya</div>
+
+  <header class="site-header">
+    <div class="crest" aria-hidden="true">⛪</div>
+    <h1>ST. JOSEPH KAPYEMIT PARISH</h1>
+    <p>Roman Catholic Church | Kapyemit - Eldoret, Kenya</p>
+    <span class="official">✦ WELCOME TO OUR PARISH FAMILY ✦</span>
+    <p><em>“St. Joseph, Pray For Us” · Karibu Nyumbani</em></p>
+  </header>
+
+  <div class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#mass">Mass Times</a>
+      <a href="#announce">Announcements</a>
+      <a href="#ministries">Ministries</a>
+      <a href="#priests">Our Team</a>
+      <a href="#give">Giving</a>
+      <a href="#requests">Requests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <div class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">A place of faith, hope and fellowship</div>
+      <h2>Welcome Home to<br>St. Joseph Kapyemit Parish</h2>
+      <p>Whether you are a long-time parishioner, visiting family or new to the area, there is a place for you in our parish family.</p>
+      <div class="actions">
+        <a class="btn" href="#mass">🕊️ View Mass Times</a>
+        <a class="btn btn-outline" href="https://wa.me/254713590597?text=Hello%2C%20I%20am%20new%20at%20St.%20Joseph%20Kapyemit%20Parish%20and%20would%20like%20to%20know%20how%20to%20join.">I Am New Here</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="welcome-strip"><strong>Karibu Nyumbani!</strong> May St. Joseph guide and protect every family in our parish community.</div>
+
+    <section class="panel notice" id="announce">
+      <div class="section-kicker">Stay connected</div>
+      <h2 class="section-title">📢 Parish Announcements</h2>
+      <p class="section-intro">Please confirm dates and any changes with the Parish Office.</p>
+      <div class="announcement"><strong>1. Welcome:</strong> A warm welcome to all visitors and new families. Please register at the Parish Office after Mass.</div>
+      <div class="announcement"><strong>2. Church Hall Harambee:</strong> The parish is fundraising for the Church Hall. Contact the Parish Office for verified giving instructions.</div>
+      <div class="announcement"><strong>3. Baptism Class:</strong> Listed as the 1st Saturday at 9:00 AM at the Parish Hall. Please confirm requirements with the office.</div>
+      <div class="announcement"><strong>4. Youth Meeting:</strong> Listed as Sunday at 2:00 PM after Mass. All youth are welcome.</div>
+      <div class="announcement"><strong>5. Sick & Home Visits:</strong> Please register anyone needing a visit with the Parish Office.</div>
+      <p class="small-note">These are the announcements supplied for this website draft. The Parish Office should review and update them before publication.</p>
+      <a class="btn btn-blue" href="https://wa.me/254713590597?text=Hello%2C%20I%20have%20an%20announcement%20for%20St.%20Joseph%20Kapyemit%20Parish.">Send an Announcement</a>
+    </section>
+
+    <section class="panel" id="mass">
+      <div class="section-kicker">Worship with us</div>
+      <h2 class="section-title">🕊️ Mass & Prayer Times</h2>
+      <p class="section-intro">The following schedule was provided for this website. Please confirm it with the Parish Office before travelling.</p>
+      <div class="mass-item"><strong>Sunday Mass</strong><br>7:00 AM — English<br>9:00 AM — Kiswahili<br>11:00 AM — Kalenjin</div>
+      <div class="mass-item"><strong>Monday – Friday</strong><br>6:30 AM and 5:30 PM</div>
+      <div class="mass-item"><strong>Saturday</strong><br>7:00 AM · Youth Mass 4:00 PM</div>
+      <div class="mass-item"><strong>Confession</strong><br>Saturday 4:30 PM – 6:00 PM and before Mass (confirm locally)</div>
+      <div class="mass-item"><strong>Adoration</strong><br>Friday 3:00 PM – 5:00 PM</div>
+      <a class="btn btn-blue" href="https://wa.me/254713590597?text=Hello%2C%20please%20confirm%20today%27s%20Mass%20times%20at%20St.%20Joseph%20Kapyemit%20Parish.">Ask About Today's Mass</a>
+    </section>
+
+    <section class="panel" id="priests">
+      <div class="section-kicker">Serving our community</div>
+      <h2 class="section-title">👥 Our Priests & Parish Team</h2>
+      <p class="section-intro">Our parish team supports worship, pastoral care, catechesis and the life of our outstations.</p>
+      <div class="grid">
+        <div class="card"><div class="emoji">✝️</div><h3>Parish Priest</h3><p>Head of the parish. Please contact the Parish Office to arrange an appointment.</p></div>
+        <div class="card"><div class="emoji">🙏</div><h3>Assistant Priests</h3><p>Supporting Mass, confession, pastoral care and outstations.</p></div>
+        <div class="card"><div class="emoji">📖</div><h3>Catechists</h3><p>Supporting baptism, First Communion, Confirmation and catechism.</p></div>
+        <div class="card"><div class="emoji">🤝</div><h3>Parish Council</h3><p>Working with parish groups and leaders to serve the community.</p></div>
+      </div>
+      <p class="small-note">Names and official office hours can be added after confirmation by the Parish Office.</p>
+      <a class="btn btn-blue" href="tel:+254713590597">📞 Call Parish Office</a>
+    </section>
+
+    <section class="panel" id="ministries">
+      <div class="section-kicker">Find your place</div>
+      <h2 class="section-title">✝️ Join a Parish Ministry</h2>
+      <p class="section-intro">Get involved, meet fellow parishioners and grow in faith. Select a ministry to send an enquiry by WhatsApp.</p>
+      <div class="grid three">
+        <div class="card"><div class="emoji">🎤</div><h3>St. Cecilia Choir</h3><p>Practice listed for Saturday at 2:00 PM.</p><button type="button" onclick="joinMinistry('St. Cecilia Choir')">Enquire / Join</button></div>
+        <div class="card"><div class="emoji">👦</div><h3>Youth – YCS</h3><p>Meeting listed for Sunday at 2:00 PM.</p><button type="button" onclick="joinMinistry('Youth – YCS')">Enquire / Join</button></div>
+        <div class="card"><div class="emoji">👩</div><h3>CWA – Women</h3><p>Meeting listed for the 1st Sunday.</p><button type="button" onclick="joinMinistry('CWA – Catholic Women Association')">Enquire / Join</button></div>
+        <div class="card"><div class="emoji">👨</div><h3>CMA – Men</h3><p>Meeting listed for the 2nd Sunday.</p><button type="button" onclick="joinMinistry('CMA – Catholic Men Association')">Enquire / Join</button></div>
+        <div class="card"><div class="emoji">🌹</div><h3>Legion of Mary</h3><p>Meeting listed for Wednesday at 4:00 PM.</p><button type="button" onclick="joinMinistry('Legion of Mary')">Enquire / Join</button></div>
+        <div class="card"><div class="emoji">🕯️</div><h3>Altar Servers</h3><p>For children and youth. Ask about preparation and joining.</p><button type="button" onclick="joinMinistry('Altar Servers')">Enquire / Join</button></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-kicker">Our parish family</div>
+      <h2 class="section-title">❤️ Life in Our Community</h2>
+      <p>Our parish is a family of faith, service and fellowship. We welcome everyone to take part in prayer, worship and community activities.</p>
+      <p class="small-note">Personal testimonials should only be published with the speakers' permission. Add approved parishioner stories here.</p>
+    </section>
+
+    <section class="panel" id="give">
+      <div class="section-kicker">Support the mission</div>
+      <h2 class="section-title">❤️ Tithe, Sadaka & Building Fund</h2>
+      <p class="section-intro">Thank you for supporting the work of the Church and those in need.</p>
+      <div class="giving-box">
+        <p><strong>Giving instructions:</strong> Please contact the Parish Office to obtain and verify the official M-PESA Paybill or Till number and the correct account details before sending money.</p>
+        <p><strong>Parish contact:</strong> +254 713 590 597</p>
+        <p class="small-note">The payment details in the original draft were incomplete or unverified, so this website does not display them as confirmed payment instructions.</p>
+      </div>
+      <form id="givingForm">
+        <div class="form-grid">
+          <div class="field"><label for="giveName">Your name</label><input id="giveName" name="name" autocomplete="name" placeholder="Your full name" required></div>
+          <div class="field"><label for="giveAmount">Amount (KSh)</label><input id="giveAmount" name="amount" type="number" min="1" step="1" placeholder="e.g. 500" required></div>
+        </div>
+        <div class="field"><label for="giveType">Purpose</label><select id="giveType" name="purpose"><option>Tithe</option><option>Sadaka / Offering</option><option>Building Fund – Church Hall</option><option>Charity – Help Needy</option><option>Mass Intention</option></select></div>
+        <button class="btn btn-blue form-submit" type="submit">Ask Office for Verified Giving Details</button>
+      </form>
+    </section>
+
+    <section class="panel" id="requests">
+      <div class="section-kicker">We are here for you</div>
+      <h2 class="section-title">🙏 Prayer & Sacramental Requests</h2>
+      <p class="section-intro">Send an enquiry about prayer, baptism, catechism, marriage preparation or a visit to the sick.</p>
+      <form id="requestForm">
+        <div class="form-grid">
+          <div class="field"><label for="pName">Your full name</label><input id="pName" name="name" autocomplete="name" placeholder="Your full name" required></div>
+          <div class="field"><label for="pPhone">Your phone number</label><input id="pPhone" name="phone" type="tel" autocomplete="tel" placeholder="+254..." required></div>
+        </div>
+        <div class="field"><label for="pNeed">How can the parish help?</label>
+          <select id="pNeed" name="need">
+            <option>I need prayer</option><option>I want to join the parish</option><option>Baptism for my child</option><option>First Communion / Confirmation</option><option>Wedding / Marriage preparation</option><option>Visit the sick</option><option>Speak to a priest</option><option>Other enquiry</option>
+          </select>
+        </div>
+        <div class="field"><label for="pMsg">Message (optional)</label><textarea id="pMsg" name="message" placeholder="Write your request here..."></textarea></div>
+        <button class="btn btn-blue form-submit" type="submit">Send Request via WhatsApp</button>
+        <p class="small-note">Your message will open in WhatsApp for you to review and send. This page does not store submissions.</p>
+      </form>
+    </section>
+
+    <section class="panel" id="contact">
+      <div class="section-kicker">Come and visit</div>
+      <h2 class="section-title">📍 Find & Contact Us</h2>
+      <div class="contact-list">
+        <p><strong>Location:</strong> Kapyemit Centre, Eldoret – Kapsabet Road, near Kapyemit Primary School (as supplied; please verify directions).</p>
+        <p><strong>Office hours:</strong> Monday–Friday 8:00 AM–5:00 PM; Saturday 9:00 AM–1:00 PM (please confirm).</p>
+        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+254713590597">+254 713 590 597</a></p>
+        <p><strong>Email:</strong> <a href="mailto:stjosephkapyemit@gmail.com">stjosephkapyemit@gmail.com</a></p>
+      </div>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn btn-green" href="https://wa.me/254713590597?text=Hello%20St.%20Joseph%20Kapyemit%20Parish%2C%20I%20need%20assistance.">Chat on WhatsApp</a>
+        <a class="btn btn-blue" href="tel:+254713590597">Call Parish Office</a>
+        <a class="btn" href="mailto:stjosephkapyemit@gmail.com">Send Email</a>
+      </div>
+    </section>
+
+    <div class="designer">
+      <strong>🙏 This Website Is a Gift to Our Parish</strong><br>
+      Gifted by <strong>Benjamin Saenyi</strong> – Son of this Parish & Web Designer in Eldoret<br>
+      Need a website for your business, school, shop, church or hotel?<br>
+      <a href="https://wa.me/254713590597?text=Hi%20Benjamin%2C%20I%20saw%20the%20St.%20Joseph%20Kapyemit%20Parish%20website%20and%20would%20like%20to%20discuss%20a%20website.">WhatsApp Benjamin: +254 713 590 597</a>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>St. Joseph Kapyemit Parish</strong> © <span id="year"></span> | Kapyemit, Eldoret, Kenya</p>
+    <p><em>“St. Joseph, Pray For Us”</em></p>
+    <p>Website gifted by Benjamin Saenyi</p>
+  </footer>
+
+  <button class="chat-launch" id="chatLaunch" type="button" aria-expanded="false" aria-controls="chatbox">🤖 Ask Parish Helper</button>
+  <div class="chatbox" id="chatbox" role="dialog" aria-label="Parish information helper" aria-hidden="true">
+    <div class="chat-head">
+      <div><strong>🤖 Parish Information Helper</strong><small>Quick answers about parish information</small></div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+      <div class="msg bot">Karibu! 👋 I can help with the information on this website. Ask me about Mass times, baptism, weddings, ministries, giving or parish location. For urgent or updated information, please contact the Parish Office.</div>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <label class="sr-only" for="chatText">Ask a question</label>
+      <input id="chatText" type="text" placeholder="Type your question..." autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const PARISH_PHONE = "254713590597";
+    const whatsapp = (message) => {
+      const url = "https://wa.me/" + PARISH_PHONE + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    };
+
+    function joinMinistry(ministry) {
+      whatsapp("Hello St. Joseph Kapyemit Parish, I would like to enquire about joining " + ministry + ". My name is: ");
+    }
+
+    document.getElementById("givingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("giveName").value.trim();
+      const amount = document.getElementById("giveAmount").value.trim();
+      const purpose = document.getElementById("giveType").value;
+      if (!name || !amount || Number(amount) <= 0) {
+        alert("Please enter your name and a valid amount.");
+        return;
+      }
+      whatsapp("Hello Parish Office. I would like to make a contribution for " + purpose +
+        ". Name: " + name + ". Intended amount: KSh " + amount +
+        ". Please confirm the official payment details before I send the money.");
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const need = document.getElementById("pNeed").value;
+      const message = document.getElementById("pMsg").value.trim();
+      if (!name || !phone) {
+        alert("Please enter your name and phone number.");
+        return;
+      }
+      whatsapp("Hello Parish Office. My name is " + name + ". My phone number is " + phone +
+        ". Request: " + need + ". Message: " + (message || "No additional message."));
+    });
+
+    const chatbox = document.getElementById("chatbox");
+    const chatLaunch = document.getElementById("chatLaunch");
+    const chatText = document.getElementById("chatText");
+    const chatMsgs = document.getElementById("chatMsgs");
+
+    function toggleChat(forceOpen) {
+      const open = typeof forceOpen === "boolean" ? forceOpen : !chatbox.classList.contains("open");
+      chatbox.classList.toggle("open", open);
+      chatbox.setAttribute("aria-hidden", String(!open));
+      chatLaunch.setAttribute("aria-expanded", String(open));
+      if (open) chatText.focus();
+    }
+    chatLaunch.addEventListener("click", () => toggleChat());
+    document.getElementById("chatClose").addEventListener("click", () => toggleChat(false));
+
+    function addChatMessage(text, kind) {
+      const message = document.createElement("div");
+      message.className = "msg " + kind;
+      message.textContent = text; // textContent prevents user input being treated as HTML
+      chatMsgs.appendChild(message);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+
+    function parishAnswer(question) {
+      const q = question.toLowerCase();
+      if (q.includes("mass") || q.includes("misa")) {
+        return "The schedule on this website lists Sunday Mass at 7:00 AM (English), 9:00 AM (Kiswahili) and 11:00 AM (Kalenjin). Monday–Friday: 6:30 AM and 5:30 PM. Saturday: 7:00 AM, with Youth Mass at 4:00 PM. Please confirm any changes with the Parish Office.";
+      }
+      if (q.includes("bapt") || q.includes("batizo")) {
+        return "The supplied parish information lists baptism class on the 1st Saturday at 9:00 AM at the Parish Hall. Please contact the Parish Office to confirm registration, dates and required documents.";
+      }
+      if (q.includes("wedding") || q.includes("marriage") || q.includes("harusi") || q.includes("ndoa")) {
+        return "For wedding or marriage preparation, please contact or visit the Parish Office. The office can confirm the current preparation programme and requirements.";
+      }
+      if (q.includes("choir")) return "The St. Cecilia Choir practice is listed for Saturday at 2:00 PM. Please contact the Parish Office to confirm and ask how to join.";
+      if (q.includes("youth") || q.includes("ycs")) return "The Youth (YCS) meeting is listed for Sunday at 2:00 PM after Mass. Please confirm the meeting arrangements with the parish.";
+      if (q.includes("cwa") || q.includes("women")) return "The CWA meeting is listed for the 1st Sunday. Contact the Parish Office for details about joining.";
+      if (q.includes("cma") || q.includes("men")) return "The CMA meeting is listed for the 2nd Sunday. Contact the Parish Office for details about joining.";
+      if (q.includes("give") || q.includes("sadaka") || q.includes("tithe") || q.includes("mpesa") || q.includes("paybill")) {
+        return "Please contact the Parish Office on +254 713 590 597 to confirm the official Paybill or Till number and account details before sending money. This website does not publish unverified payment details.";
+      }
+      if (q.includes("prayer") || q.includes("sick")) return "You can send a prayer or sick-visit request using the form on this page, or contact the Parish Office on +254 713 590 597.";
+      if (q.includes("priest") || q.includes("father") || q.includes("padre")) return "Please contact the Parish Office to arrange to speak with a priest. The office phone is +254 713 590 597.";
+      if (q.includes("location") || q.includes("where") || q.includes("wapi") || q.includes("address")) return "The supplied location is Kapyemit Centre, Eldoret–Kapsabet Road, near Kapyemit Primary School. Please confirm directions locally if needed.";
+      if (q.includes("hello") || q.includes("hi") || q.includes("habari") || q.includes("jambo")) return "Habari! Karibu Nyumbani! 🙏 How can I help you with parish information today?";
+      return "I can answer basic questions about Mass times, baptism, weddings, choir, youth, giving, prayer requests and location. For anything else or the latest updates, please WhatsApp the Parish Office on +254 713 590 597.";
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const question = chatText.value.trim();
+      if (!question) return;
+      addChatMessage(question, "user");
+      chatText.value = "";
+      window.setTimeout(() => addChatMessage(parishAnswer(question), "bot"), 250);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
